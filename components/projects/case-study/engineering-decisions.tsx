@@ -6,7 +6,7 @@ import { type EngineeringDecision } from "@/config/case-study-data";
 
 export default function EngineeringDecisions({ decisions }: { decisions: EngineeringDecision[] }) {
   if (!decisions?.length) return null;
-  return <section id="engineering" className="border-t border-border py-16 sm:py-20"><div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+  return <section id="engineering" className="border-t border-border py-16 sm:py-20"><div className="mx-auto max-w-6xl site-gutter">
     <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10"><span className="font-mono text-[10px] uppercase tracking-widest text-accent">Engineering decisions</span><h2 className="mt-2 font-heading text-3xl font-extrabold uppercase text-text sm:text-4xl">Constraints turned into leverage.</h2></motion.div>
     <div className="grid gap-4 lg:grid-cols-2">{decisions.map((decision, index) => (
       <motion.article key={decision.problem} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/40">

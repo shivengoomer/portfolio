@@ -96,7 +96,7 @@ export default function IndexPage() {
       <div className="relative isolate">
         {/* ── HERO ── with parallax scroll effect */}
         <section
-          className="relative isolate flex min-h-[95vh] w-full items-center justify-center overflow-hidden bg-[#12070d] px-4 py-16 sm:py-24"
+          className="relative isolate flex min-h-[95vh] w-full items-center justify-center overflow-hidden bg-[#12070d] site-gutter py-16 sm:py-24"
           aria-label="Hero"
         >
           {/* Background Video — parallax */}
@@ -135,7 +135,7 @@ export default function IndexPage() {
         {/* ── GITHUB 2D TO 3D SCROLL CITY ── */}
         <section
             id="github-city"
-            className="scroll-mt-20 px-4 py-8 sm:px-6 md:py-20 lg:px-8"
+            className="scroll-mt-20 site-gutter py-8 md:py-20"
             aria-labelledby="github-city-title"
           >
             <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6">

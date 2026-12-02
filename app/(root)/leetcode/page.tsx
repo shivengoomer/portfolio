@@ -139,7 +139,7 @@ export default function LeetCodePage() {
 
   return (
     <ClientPageWrapper>
-      <div className="relative min-h-screen overflow-hidden px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pt-36 lg:pb-24">
+      <div className="relative min-h-screen overflow-hidden site-gutter pb-20 pt-28 sm:pt-32 lg:pt-36 lg:pb-24">
         {/* Ambient Top Glow & Technical Micro-Grid Backdrop */}
         <div
           className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-7xl bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(6,182,212,0.12),rgba(168,85,247,0.08),transparent_80%)] blur-3xl dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(6,182,212,0.18),rgba(168,85,247,0.12),transparent_80%)]"

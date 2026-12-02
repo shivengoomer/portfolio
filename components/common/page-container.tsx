@@ -15,7 +15,7 @@ export default function PageContainer({
 }: PageContainerProps) {
   return (
     <ClientPageWrapper>
-      <div className="relative min-h-screen overflow-hidden px-4 pt-28 pb-16 sm:px-6 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24 lg:px-8">
+      <div className="relative min-h-screen overflow-hidden site-gutter pt-28 pb-16 sm:pt-32 sm:pb-20 md:pt-36 md:pb-24">
         {/* Ambient Top Glow & Technical Micro-Grid Backdrop */}
         <div
           className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-full max-w-7xl bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(6,182,212,0.12),rgba(168,85,247,0.08),transparent_80%)] blur-3xl dark:bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(6,182,212,0.18),rgba(168,85,247,0.12),transparent_80%)]"

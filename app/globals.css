@@ -144,7 +144,7 @@
 
 /* Consistent, responsive editorial breathing room across the site. */
 .site-gutter {
-  padding-inline: clamp(1.25rem, 5vw, 8rem);
+  padding-inline: clamp(1.5rem, 7.5vw, 9rem);
 }
 
 @media (max-width: 640px) {
@@ -368,4 +368,61 @@
   100% {
     stroke-dashoffset: 0;
   }
+}
+
+/* The light paper finish and ink typography echo the footer's printed artwork. */
+.portfolio-footer {
+  --footer-paper: #fdf9e7;
+  --footer-ink: #170a10;
+  background: var(--footer-paper);
+  color: #3a0a1e;
+}
+
+.footer-artwork {
+  position: relative;
+  height: clamp(14rem, 27vw, 28rem);
+  overflow: hidden;
+  background: var(--footer-ink);
+}
+
+.footer-monogram {
+  border: 1px solid #3a0a1e;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, #3a0a1e12 3px 5px);
+}
+
+.footer-contact {
+  background: #3a0a1e;
+  color: #fdf9e7;
+}
+
+.footer-contact:hover {
+  background: #c2410f;
+}
+
+.footer-link:hover {
+  color: #c2410f;
+}
+
+.portfolio-footer a:focus-visible,
+.portfolio-footer button:focus-visible {
+  outline: 2px solid #c2410f;
+  outline-offset: 5px;
+}
+
+@media (min-width: 480px) and (max-width: 1023px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-main > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.footer-artwork::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 24%;
+  background: linear-gradient(var(--footer-ink), transparent);
 }

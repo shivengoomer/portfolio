@@ -183,7 +183,7 @@ export function EditorialHeroSection() {
           initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full select-none text-center font-oswald text-[clamp(3.1rem,12vw,4.5rem)] font-bold uppercase leading-[0.88] tracking-[-0.01em] text-white md:text-[clamp(3.5rem,7.5vw,9.2rem)] md:leading-[0.85]"
+          className="w-full select-none text-center font-oswald text-[clamp(3.5rem,13vw,5rem)] font-bold uppercase leading-[0.88] tracking-[-0.01em] text-white md:text-[clamp(4rem,8.2vw,9.5rem)] md:leading-[0.85]"
           style={{
             fontFamily: "var(--font-oswald), Oswald, sans-serif",
             textShadow: "0 4px 20px rgba(0,0,0,0.85)",
@@ -225,7 +225,7 @@ export function EditorialHeroSection() {
           className="font-oswald font-bold uppercase tracking-wider text-center"
           style={{
             fontFamily: "var(--font-oswald), Oswald, sans-serif",
-            fontSize: "clamp(1.15rem, 3.4vw, 2.5rem)",
+            fontSize: "clamp(1rem, 2.4vw, 1.65rem)",
             lineHeight: "1.2",
             background: "linear-gradient(135deg, #FF9500 0%, #FF6B00 50%, #FF3D00 100%)",
             WebkitBackgroundClip: "text",
@@ -241,7 +241,7 @@ export function EditorialHeroSection() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
-        className="font-sans text-[0.95rem] sm:text-base md:text-lg leading-relaxed text-zinc-100 text-center font-normal px-3 max-w-2xl mx-auto mt-4 sm:mt-4"
+        className="font-sans text-base md:text-lg leading-relaxed text-zinc-300 text-center font-normal px-3 max-w-xl mx-auto mt-5 sm:mt-6"
         style={{
           textShadow: "0 2px 12px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.95)",
         }}

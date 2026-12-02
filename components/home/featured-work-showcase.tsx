@@ -122,7 +122,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
   return (
     <section
       id="projects"
-      className="relative px-4 py-16 sm:px-6 md:py-24 lg:px-8 select-none"
+      className="relative site-gutter py-16 md:py-24 select-none"
       aria-labelledby="featured-projects-title"
     >
       <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16">

@@ -171,7 +171,7 @@ export function DeliveryFramework() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-bg px-4 py-16 sm:px-6 sm:py-24 lg:px-8 border-t border-border"
+      className="relative overflow-hidden bg-bg site-gutter py-16 sm:py-24 border-t border-border"
       aria-labelledby="experience-heading"
     >
       <div className="relative mx-auto max-w-6xl">

@@ -73,7 +73,7 @@ export default function ProjectHero({
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-24 pb-12 sm:pt-28 lg:pt-32">
+      <div className="relative z-10 mx-auto max-w-6xl site-gutter pt-24 pb-12 sm:pt-28 lg:pt-32">
         {/* Breadcrumb + pager */}
         <div className="flex items-center justify-between mb-10">
           <Link
