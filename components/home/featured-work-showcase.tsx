@@ -125,7 +125,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
       className="relative site-gutter py-16 md:py-24 select-none"
       aria-labelledby="featured-projects-title"
     >
-      <div className="mx-auto max-w-6xl space-y-12 sm:space-y-16">
+      <div className="mx-auto max-w-6xl space-y-7 sm:space-y-12">
         
         {/* ── SECTION HEADER (Clean, Confident, Editorial with Hand-Drawn Swash) ── */}
         <div className="flex flex-col gap-4 border-b border-border/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
@@ -162,7 +162,8 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
             </h2>
 
             <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              Hover any project to reveal its live interactive preview window. Click to read the full technical architecture.
+              <span className="md:hidden">Explore the products, systems, and ideas I&apos;ve brought to life. Tap a project to see how it works.</span>
+              <span className="hidden md:inline">Hover to preview the work. Open a project to explore its technical architecture.</span>
             </p>
           </div>
 
@@ -170,7 +171,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
             href="/projects"
             className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-5 py-2.5 font-mono text-xs font-semibold text-text shadow-sm transition-all hover:border-accent hover:text-accent w-fit"
           >
-            <span>Browse All 22 Projects</span>
+            <span>Browse All {projects.length} Projects</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>

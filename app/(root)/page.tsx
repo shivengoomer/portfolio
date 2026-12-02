@@ -10,11 +10,11 @@ import { FeaturedWorkShowcase } from "@/components/home/featured-work-showcase";
 import { HomeSkillsMarquee } from "@/components/skills/home-skills-marquee";
 import { Projects } from "@/config/projects";
 import { siteConfig } from "@/config/site";
-import { useEffect, useState, useRef } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { DeliveryFramework } from "@/components/common/delivery-framework";
 import { HackathonsShowcase } from "@/components/home/hackathons-showcase";
-import { EditorialHeroSection } from "@/components/home/editorial-hero-section";
+import { HeroConcept } from "@/components/home/hero-concept";
 
 // ─── Scroll-reveal wrapper ────────────────────────────────────────────────────
 function Reveal({
@@ -73,18 +73,6 @@ export default function IndexPage() {
     ].filter(Boolean),
   };
 
-  const heroVideoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = heroVideoRef.current;
-    if (!v) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    });
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
-
   return (
     <ClientPageWrapper>
       <Script
@@ -94,37 +82,7 @@ export default function IndexPage() {
       />
 
       <div className="relative isolate">
-        {/* ── HERO ── with parallax scroll effect */}
-        <section
-          className="relative isolate flex min-h-[95vh] w-full items-center justify-center overflow-hidden bg-[#12070d] site-gutter py-16 sm:py-24"
-          aria-label="Hero"
-        >
-          {/* Background Video — parallax */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden [transform:translateZ(0)]">
-            <video
-              ref={heroVideoRef}
-              preload="auto"
-              poster="/bg-portfolio-poster.webp"
-              disablePictureInPicture
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="h-full w-full [transform:translateZ(0)] object-cover object-[56%_center] opacity-60 sm:object-center sm:opacity-75"
-            >
-              <source src="/bg-portfolio.mp4" type='video/mp4; codecs="avc1.640028"' />
-              <source src="/bg-portfolio.webm" type="video/webm" />
-            </video>
-            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(18,7,13,0.3)_0%,rgba(18,7,13,0.08)_42%,rgba(18,7,13,0.56)_100%)] sm:bg-[linear-gradient(180deg,rgba(18,7,13,0.18)_0%,rgba(18,7,13,0.02)_44%,rgba(18,7,13,0.46)_100%)]" />
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#12070d] via-[#12070d]/80 to-transparent pointer-events-none" />
-          </div>
-
-          {/* Hero content */}
-          <div className="relative z-10 flex w-full flex-col items-center justify-center">
-            <div className="pointer-events-none absolute -inset-x-4 -inset-y-8 -z-10 bg-[radial-gradient(ellipse_62%_58%_at_50%_45%,rgba(18,7,13,0.45),transparent_72%)] sm:bg-[radial-gradient(ellipse_56%_58%_at_50%_45%,rgba(18,7,13,0.3),transparent_72%)]" />
-            <EditorialHeroSection />
-          </div>
-        </section>
+        <HeroConcept />
 
         {/* ── SKILLS MARQUEE: TECH I WORK WITH ── */}
         <HomeSkillsMarquee />

@@ -1,10 +1,12 @@
 "use client";
 
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 export function DarkModeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const switching = useRef(false);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -20,11 +22,51 @@ export function DarkModeToggle() {
     );
   }
 
-  const isDark = theme === "dark";
+  const isDark = resolvedTheme === "dark";
+
+  const switchTheme = async (event: MouseEvent<HTMLButtonElement>) => {
+    if (switching.current) return;
+    const nextTheme = isDark ? "light" : "dark";
+    const doc = document as Document & {
+      startViewTransition?: (update: () => void) => {
+        ready: Promise<void>;
+        finished: Promise<void>;
+        skipTransition: () => void;
+      };
+    };
+    if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(nextTheme);
+      return;
+    }
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    switching.current = true;
+    document.documentElement.dataset.themeTransition = "active";
+    let transition: ReturnType<NonNullable<typeof doc.startViewTransition>> | undefined;
+    try {
+      transition = doc.startViewTransition(() => flushSync(() => setTheme(nextTheme)));
+      // Consume cancellation too: a tab becoming hidden can skip a snapshot.
+      const finished = transition.finished.catch(() => undefined);
+      await transition.ready;
+      await document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 720, easing: "cubic-bezier(0.76, 0, 0.24, 1)", pseudoElement: "::view-transition-new(root)" }
+      ).finished;
+      await finished;
+    } catch {
+      transition?.skipTransition();
+      setTheme(nextTheme);
+    } finally {
+      delete document.documentElement.dataset.themeTransition;
+      switching.current = false;
+    }
+  };
 
   return (
     <button
-      onClick={() => setTheme(isDark ? "light" : "dark")}
+      onClick={switchTheme}
       className="group relative flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-text shadow-sm transition-all duration-200 hover:border-accent hover:text-accent hover:shadow-md"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
