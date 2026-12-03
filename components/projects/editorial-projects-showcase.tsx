@@ -18,6 +18,7 @@ interface Props {
 }
 
 const featureCopy: Record<string, string> = {
+  "digital-heroes": "Custom print. From live quote to production-ready artwork.",
   "scraper-leads": "AI-assisted prospect discovery, qualification, and outreach operations.",
   "nifty50-qa-platform": "50 equities. Live market intelligence. One trading terminal.",
 };
@@ -25,17 +26,13 @@ const featureCopy: Record<string, string> = {
 const conciseCopy: Record<string, string> = {
   "satyam-journal-portal": "Peer-reviewed research, published and managed in one place.",
   "mba-library": "A digital library for campus resources and discovery.",
-  matty: "A focused workspace for managing everyday work.",
-  clix: "Fast image workflows built for everyday sharing.",
-  vibeStudio: "A creative studio for turning ideas into visuals.",
+  clix: "Short links, click analytics, and scoped URL management.",
+  vibeStudio: "An AI terminal for prompts, plugins, and shell automation.",
   chatbot: "A conversational assistant for useful, instant answers.",
   "book-review": "A social home for discovering and reviewing books.",
-  "donation-tracker": "Clear donation records, built for accountable giving.",
-  newnaanstop: "A restaurant experience designed for hungry, mobile customers.",
+  newnaanstop: "AI recipe suggestions, food imagery, and recipe videos.",
   snippetly: "Save, organise, and revisit the code worth keeping.",
   "adopt-me": "Helping future pet owners find their right match.",
-  "face-track-project": "Real-time face tracking with a camera-first interface.",
-  "amazon-clone": "A familiar commerce journey, recreated end to end.",
   "n8n-drive-whatsapp": "New Drive files delivered directly to WhatsApp.",
   "p2p-file-share": "Direct browser-to-browser file sharing without the middleman.",
 };

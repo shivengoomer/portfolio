@@ -18,9 +18,9 @@ const LINKS = [
 ];
 
 const FEATURED = [
+  { title: "Digital Heroes", category: "Print commerce", description: "From live pricing to print-ready production.", image: "/projects/digital-heroes/01-storefront.webp", href: "/projects/digital-heroes" },
   { title: "India IR Intelligence", category: "Financial intelligence", description: "Evidence-first research for Indian equities.", image: "/projects/indiair-intelligence/01-home.webp", href: "/projects/indiair-intelligence" },
   { title: "Recon Desk", category: "Financial operations", description: "Reconciliation with every detail accounted for.", image: "/projects/recon-desk/dashboard.webp", href: "/projects/recon-desk" },
-  { title: "Mentora", category: "Artificial intelligence", description: "Smarter assessments, from creation to evaluation.", image: "/projects/mentora/home.png", href: "/projects/Mentora" },
 ];
 
 export function SiteNavigation() {

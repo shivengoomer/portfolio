@@ -12,6 +12,7 @@ interface FeaturedWorkShowcaseProps {
 }
 
 const EDITORIAL_PROJECTS: EditorialProjectItem[] = [
+  { id: "digital-heroes", name: "Digital Heroes", description: "Custom print. From live quote to production-ready artwork.", year: "2026", image: "/projects/digital-heroes/01-storefront.webp", href: "/projects/digital-heroes", category: "Print Commerce" },
   {
     id: "nifty50-qa-platform",
     name: "Nifty50 Market Intelligence",
@@ -85,18 +86,9 @@ const EDITORIAL_PROJECTS: EditorialProjectItem[] = [
     category: "Web Application",
   },
   {
-    id: "matty",
-    name: "Matty Markdown Studio",
-    description: "Interactive technical documentation editor with live execution tooling.",
-    year: "2025",
-    image: "/projects/matty/editor.webp",
-    href: "/projects/matty",
-    category: "Developer Tools",
-  },
-  {
     id: "clix",
-    name: "Clix Realtime Analytics",
-    description: "Instant event tracking and visitor engagement intelligence engine.",
+    name: "Clix URL Shortener",
+    description: "Short links, click analytics, and scoped URL management.",
     year: "2024",
     image: "/projects/clix/dashboard.webp",
     href: "/projects/clix",
@@ -177,7 +169,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
         </div>
 
         {/* ── REUSABLE EDITORIAL PROJECT LIST WITH SIGNATURE FLOATING PREVIEW ── */}
-        <ProjectList projects={orderedProjects.slice(0, 7)} />
+        <ProjectList projects={orderedProjects.slice(0, 3)} />
         
       </div>
     </section>

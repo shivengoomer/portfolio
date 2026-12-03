@@ -30,6 +30,96 @@ export interface ProjectInterface {
 
 export const Projects: ProjectInterface[] = [
   {
+    "id": "digital-heroes",
+    "companyName": "Digital Heroes",
+    "type": "Professional",
+    "category": [
+        "Full Stack",
+        "Web Dev",
+        "API Integration"
+    ],
+    "shortDescription": "A custom-print commerce platform connecting live pricing, browser artwork, versioned proof approval, payments, and print-ready production.",
+    "websiteLink": "https://digitalheros-sigma.vercel.app",
+    "githubLink": "https://github.com/shivengoomer/digital_heros",
+    "techStack": [
+        "Next.js 16",
+        "React 19",
+        "Tailwind CSS",
+        "Node.js",
+        "Supabase",
+        "PostgreSQL",
+        "Stripe",
+        "Upstash Redis",
+        "Resend",
+        "pdf-lib",
+        "Sharp",
+        "Canvas"
+    ],
+    "companyLogoImg": "/projects/digital-heroes/logo.svg",
+    "priority": -2,
+    "descriptionDetails": {
+        "paragraphs": [
+            "Digital Heroes brings six custom-print ranges into one storefront: labels and stickers, race and event numbers, MTB boards, stamps, trophies, and laser-cut work.",
+            "Customers configure dimensions, materials, and quantities, then create artwork or upload a finished file. Staff publish versioned proofs for customer approval before payment and production. Customer and admin workspaces keep orders, saved designs, receipts, and production jobs connected."
+        ],
+        "bullets": [
+            "Server-verified, VAT-inclusive pricing with quantity discounts and locked payment snapshots.",
+            "Template-based artwork with print boundaries, bleed, font fitting, and finished-artwork validation.",
+            "Customer and staff roles enforced at server and database boundaries, with private production files.",
+            "Versioned proof publication, approval, revision, and reorder workflows.",
+            "Stripe checkout with idempotent confirmation; server-rendered PDF and PNG output and bulk CSV personalisation.",
+            "Admin job pipeline, catalogue, reports, payment records, and accounting export; queued email delivery and retries.",
+            "Revision-keyed Redis caching for public catalogue display, with authoritative pricing checks kept on PostgreSQL."
+        ]
+    },
+    "pagesInfoArr": [
+        {
+            "title": "Custom Print Storefront",
+            "description": "A responsive print studio homepage with product previews and clear routes into pricing and configuration. Captured locally with bundled sample rates.",
+            "imgArr": [
+                "/projects/digital-heroes/01-storefront.webp"
+            ]
+        },
+        {
+            "title": "Six Product Ranges",
+            "description": "A shared catalogue spans labels, event numbers, MTB boards, stamps, trophies, and laser-cut products.",
+            "imgArr": [
+                "/projects/digital-heroes/02-product-range.webp"
+            ]
+        },
+        {
+            "title": "Live Price Estimator",
+            "description": "Dimensions, material, quantity, volume savings, and VAT update a receipt-style estimate. Screenshots use sample prices.",
+            "imgArr": [
+                "/projects/digital-heroes/03-live-pricing.webp"
+            ]
+        },
+        {
+            "title": "Order Configuration",
+            "description": "Product selection, size controls, material pricing, and a scaled size drawing share a focused ordering workspace.",
+            "imgArr": [
+                "/projects/digital-heroes/04-order-builder.webp"
+            ]
+        },
+        {
+            "title": "Order Review",
+            "description": "A consolidated configuration and price breakdown precedes sign-in, artwork, proof approval, and payment.",
+            "imgArr": [
+                "/projects/digital-heroes/05-order-review.webp"
+            ]
+        },
+        {
+            "title": "Mobile Storefront",
+            "description": "A mobile-first navigation and product presentation keep the public ordering journey usable on smaller screens.",
+            "imgArr": [
+                "/projects/digital-heroes/06-mobile-storefront.webp"
+            ]
+        }
+    ],
+    "startDate": new Date("2026-11-01"),
+    "endDate": new Date("2026-11-30")
+  },
+  {
     id: "nifty50-qa-platform",
     companyName: "Nifty50 Market Intelligence Platform",
     type: "Professional",
@@ -471,60 +561,6 @@ export const Projects: ProjectInterface[] = [
     priority: 4,
   },
   {
-    id: "matty",
-    companyName: "Matty",
-    type: "Professional",
-    category: ["Full Stack", "Web Dev", "UI/UX"],
-    shortDescription:
-      "Matty — an AI-powered MERN platform that combines event planning and graphic design with modern UI, cloud storage, and scalable backend.",
-    websiteLink: "",
-    githubLink: "https://github.com/shivengoomer",
-    techStack: [
-      "Next.js",
-      "React",
-      "Typescript",
-      "Node.js",
-      "MongoDB",
-      "Tailwind CSS",
-      "Cloudinary",
-      "Konva.js",
-      "jsPDF",
-    ],
-    startDate: new Date("2024-08-01"),
-    endDate: new Date("2025-01-01"),
-    companyLogoImg: "/projects/matty/logo.webp",
-    pagesInfoArr: [
-      {
-        title: "Canvas Editor",
-        description:
-          "Drag-and-drop graphic design editor with text, shapes, and images running natively in the browser.",
-        imgArr: ["/projects/matty/editor.webp"],
-      },
-      {
-        title: "Design Management & Templates",
-        description:
-          "Save, edit, and reuse templates with cloud-based storage (MongoDB + Cloudinary) and real-time previews.",
-        imgArr: ["/projects/matty/templates.webp"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: [
-        "At Matty, I contributed as a full-stack developer to build an AI-powered platform that blends event management and graphic design.",
-        "Key responsibilities included integrating AI-based recommendations, authentication, and a browser-native editor.",
-        "Focused on scalable architecture, teamwork, and real-world practices.",
-      ],
-      bullets: [
-        "AI-powered design and event features",
-        "Built browser-native editor with Konva.js",
-        "Secure authentication & dashboard",
-        "Responsive UI with Tailwind CSS",
-        "MongoDB-based persistence",
-        "Optimized uploads via Cloudinary + jsPDF",
-      ],
-    },
-    priority: 3,
-  },
-  {
     id: "clix",
     companyName: "Clix",
     type: "Personal",
@@ -715,50 +751,6 @@ export const Projects: ProjectInterface[] = [
     priority: 5,
   },
   {
-    id: "donation-tracker",
-    companyName: "Donation Tracker",
-    type: "Personal",
-    category: ["Full Stack", "Web Dev", "UI/UX"],
-    shortDescription:
-      "Donation tracking dashboard with analytics, user management, and reporting.",
-    githubLink: "https://github.com/shivengoomer/donation-tracker",
-    techStack: ["React", "Node.js", "MongoDB", "Tailwind CSS", "Recharts"],
-    startDate: new Date("2025-08-01"),
-    endDate: new Date("2025-09-01"),
-    companyLogoImg: "/projects/donation-tracker/logo.webp",
-    pagesInfoArr: [
-      {
-        title: "Dashboard",
-        description:
-          "Displays donation statistics and user summaries in an organized layout.",
-        imgArr: ["/projects/donation-tracker/dashboard.png"],
-      },
-      {
-        title: "Analytics",
-        description:
-          "Shows donation trends via graphs and charts using Recharts.",
-        imgArr: ["/projects/donation-tracker/analytics.webp"],
-      },
-      {
-        title: "Donation Table",
-        description:
-          "Tabular display of all donations with filter, sort, and pagination features.",
-        imgArr: ["/projects/donation-tracker/table.webp"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: [
-        "Built admin dashboard for donation analytics and user tracking.",
-      ],
-      bullets: [
-        "Graphs via Recharts",
-        "Downloadable reports",
-        "User and donation CRUD",
-      ],
-    },
-    priority: 4,
-  },
-  {
     id: "newnaanstop",
     companyName: "TheNaanStop",
     type: "Personal",
@@ -923,80 +915,6 @@ export const Projects: ProjectInterface[] = [
       ],
     },
     priority: 9,
-  },
-  {
-    id: "face-track-project",
-    companyName: "Face Track",
-    type: "Personal",
-    category: ["Full Stack", "Web Dev"],
-    shortDescription:
-      "Real-time face detection and tracking web app using TensorFlow and OpenCV APIs.",
-    githubLink: "https://github.com/shivengoomer/face-track-project",
-    techStack: [
-      "TensorFlow",
-      "OpenCV",
-      "Python",
-      "Flask",
-      "HTML",
-      "JavaScript",
-    ],
-    startDate: new Date("2024-06-01"),
-    endDate: new Date("2024-07-01"),
-    companyLogoImg: "/projects/face-track/logo.webp",
-    pagesInfoArr: [
-      {
-        title: "Face Track Page",
-        description:
-          "Web interface for real-time webcam-based face detection and tracking powered by TensorFlow and OpenCV APIs.",
-        imgArr: ["/projects/face-track/facetrack.webp"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: [
-        "Developed a web-based face tracking app using TensorFlow and OpenCV APIs for real-time face detection through webcam input.",
-        "Integrated Flask as a lightweight backend to serve video frames and process detection results in real-time.",
-        "Designed a clean and responsive web UI to visualize bounding boxes and detected faces directly in the browser.",
-      ],
-      bullets: [
-        "Used TensorFlow for face recognition and OpenCV for video frame processing.",
-        "Built Flask-based backend to stream real-time video detection.",
-        "Interactive web interface to view live bounding boxes.",
-        "Lightweight deployment suitable for browser access.",
-      ],
-    },
-    priority: 4,
-  },
-  {
-    id: "amazon-clone",
-    companyName: "Amazon Clone",
-    type: "Personal",
-    category: ["Frontend", "Web Dev"],
-    shortDescription:
-      "Amazon UI clone with product listing, cart, and responsive design.",
-    githubLink: "https://github.com/shivengoomer/amazon-clone",
-    techStack: ["HTML 5", "CSS 3", "Javascript"],
-    startDate: new Date("2022-01-01"),
-    endDate: new Date("2022-01-20"),
-    companyLogoImg: "/projects/amazon/logo.png",
-    pagesInfoArr: [
-      {
-        title: "Homepage",
-        description:
-          "Homepage featuring product listings, categories, and responsive search bar.",
-        imgArr: ["/projects/amazon/homepage.webp"],
-      },
-      {
-        title: "Cart",
-        description:
-          "Shopping cart page to manage added items with quantity and price calculations.",
-        imgArr: ["/projects/amazon/cart.webp"],
-      },
-    ],
-    descriptionDetails: {
-      paragraphs: ["Practiced building e-commerce layout and cart logic."],
-      bullets: ["Product grid", "Cart logic", "Responsive design"],
-    },
-    priority: 11,
   },
   {
     id: "n8n-drive-whatsapp",
