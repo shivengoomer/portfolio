@@ -21,31 +21,23 @@ export const experiences: ExperienceInterface[] = [
     company: "PanScience Innovations",
     location: "Delhi, India",
     startDate: new Date("2026-08-01"),
-    endDate: "Present",
+    endDate: new Date("2026-10-31"),
     category: "Engineering",
     companyUrl: "https://www.linkedin.com/company/panscience-innovations/",
     logo: "/experience/panscience.png",
     description: [
-      "Working on a GenAI-powered Legal Case Law Retrieval (LCLR) system for a power/utilities sector client, aggregating regulatory orders, judgements, and petitions for automated retrieval and summarization.",
-      "Contributing to PSI-Quant, an AI-native quant research and trading platform (Next.js trader terminal, Python quant libraries, Go/Rust services) with backtesting, risk, and an LLM-driven trading agent."
-    ],
+      "Built the backend of India IR Intelligence (FastAPI, PostgreSQL, Redis, OpenSearch), ingesting NSE/BSE/issuer disclosures and matching each to the right company event with a confidence-banded matcher: 40/40 accuracy and zero cross-company leakage on a synthetic baseline, enforced by DB constraints, with immutable SHA-256 raw storage and an append-only audit log.",
+      "Engineered hybrid BM25 + vector search with 45 ms P95 on 660K documents (synthetic), plus speech and OCR pipelines giving jump-to-audio citations.",
+      "Designed a vendor-neutral LLM gateway (failover, cost caps, eval harness) behind cited summaries and scoped chat; unsupported claims are dropped by validating output against retrieved evidence. Shipped 93 API routes, 21 migrations and 542 tests.",
+      "Building a GenAI legal case-law retrieval (LCLR) system for a power and utilities client, producing cited, summarized answers from regulatory orders, judgments and petitions."
+],
     achievements: [
-      "Engineered GenAI-powered Legal Case Law Retrieval (LCLR) system for automated retrieval and summarization of regulatory orders, judgements, and petitions.",
-      "Contributed to PSI-Quant platform spanning Next.js trader terminal, Python quant libraries, and Go/Rust services.",
-      "Implemented backtesting algorithms, risk modeling, and an LLM-driven autonomous trading agent.",
-      "Designed retrieval and aggregation workflows tailored to power and utilities sector client compliance requirements."
-    ],
-    skills: [
-      "Python",
-      "GenAI",
-      "LLMs",
-      "Next.js",
-      "FastAPI",
-      "Go",
-      "Rust",
-      "Quantitative Finance",
-      "Docker"
-    ],
+      "Built the backend of India IR Intelligence (FastAPI, PostgreSQL, Redis, OpenSearch), ingesting NSE/BSE/issuer disclosures and matching each to the right company event with a confidence-banded matcher: 40/40 accuracy and zero cross-company leakage on a synthetic baseline, enforced by DB constraints, with immutable SHA-256 raw storage and an append-only audit log.",
+      "Engineered hybrid BM25 + vector search with 45 ms P95 on 660K documents (synthetic), plus speech and OCR pipelines giving jump-to-audio citations.",
+      "Designed a vendor-neutral LLM gateway (failover, cost caps, eval harness) behind cited summaries and scoped chat; unsupported claims are dropped by validating output against retrieved evidence. Shipped 93 API routes, 21 migrations and 542 tests.",
+      "Building a GenAI legal case-law retrieval (LCLR) system for a power and utilities client, producing cited, summarized answers from regulatory orders, judgments and petitions."
+],
+    skills: ["Python", "FastAPI", "PostgreSQL", "Redis", "OpenSearch", "BM25", "Vector Search", "LLMs", "OCR", "Speech Processing", "GenAI", "Legal Retrieval"],
     pinned: true,
   },
   {

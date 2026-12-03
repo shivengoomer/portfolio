@@ -872,9 +872,9 @@ html[data-theme-transition="active"] *::after {
 /* A bright daytime palette and a cinematic night palette for the same hero. */
 .hero-concept {
   --hero-bg: #fdf9e7;
-  --hero-ink: #3a0a1e;
-  --hero-muted: #4b2836;
-  --hero-label: #a33a18;
+  --hero-ink: #260611;
+  --hero-muted: #361423;
+  --hero-label: #85280d;
   --hero-edge: #3a0a1e38;
   --hero-button: #fdf9e7a6;
   width: 100%;
@@ -897,7 +897,7 @@ html[data-theme-transition="active"] *::after {
 .hero-video { opacity: 1; }
 .dark .hero-video { opacity: 0.7; }
 .hero-theme-wash {
-  background: linear-gradient(90deg, #fdf9e780, #fdf9e740 60%, #fdf9e76b);
+  background: linear-gradient(90deg, #fdf9e7c2 0%, #fdf9e78a 38%, #fdf9e7b8 63%, #fdf9e7d6 100%);
 }
 .dark .hero-theme-wash {
   background: linear-gradient(90deg, #12070dc7, #12070d59 60%, #12070d99);
@@ -1164,3 +1164,57 @@ h1, h2, h3, h4, .simple-experience-company, .route-loader-title {
 .credential-id summary::marker { color: var(--accent); }
 
 body { --font-display: var(--font-sans); }
+
+/* A single scroll-drawn career rail keeps the editorial layout quiet. */
+.experience-timeline { position: relative; padding-left: 2.5rem; }
+.experience-timeline-rail { position: absolute; top: 1rem; bottom: 0; left: 6px; width: 1px; overflow: hidden; background: var(--border); }
+.experience-timeline-progress { width: 100%; height: 100%; transform-origin: top; background: var(--accent); }
+.experience-timeline-entry { position: relative; }
+.experience-timeline-node { position: absolute; top: 0.75rem; left: calc(-2.5rem + 1px); display: grid; place-items: center; width: 11px; height: 11px; border: 1px solid var(--border); border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 6px var(--bg); transition: border-color 350ms, box-shadow 350ms; }
+.experience-timeline-node > span { width: 5px; height: 5px; border-radius: 50%; background: var(--border); transition: background-color 350ms, transform 350ms; transform: scale(0.6); }
+.experience-timeline-entry[data-reached="true"] .experience-timeline-node { border-color: var(--accent); box-shadow: 0 0 0 6px var(--bg), 0 0 0 7px var(--accent-soft); }
+.experience-timeline-entry[data-reached="true"] .experience-timeline-node > span { background: var(--accent); transform: scale(1); }
+.experience-highlights { list-style: disc; padding-left: 1rem; }
+.experience-highlights li { padding-left: 0.25rem; }
+.experience-highlights li::marker { color: var(--accent); font-size: 0.75em; }
+.experience-mobile-highlights { display: none; }
+@media (max-width: 639px) {
+  .experience-timeline { padding-left: 1.5rem; }
+  .experience-timeline-node { left: calc(-1.5rem + 1px); top: 0.55rem; }
+  .experience-timeline-entry + .experience-timeline-entry { border-top: 0; padding-top: 0; margin-top: 2.75rem; }
+  .experience-mobile-highlights { display: block; font-size: 0.875rem; line-height: 1.65; }
+  .experience-mobile-highlights summary { width: fit-content; padding-block: 0.5rem; cursor: pointer; color: var(--text); }
+  .experience-mobile-highlights summary::marker { color: var(--accent); }
+  .experience-mobile-highlights ul { display: grid; gap: 1rem; }
+  .experience-mobile-highlights summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .experience-timeline-node, .experience-timeline-node > span { transition: none; } }
+
+/* Diffuse the moving detail directly behind copy, keeping the scene visible. */
+.hero-summary { position: relative; isolation: isolate; }
+.hero-summary::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #fdf9e7b8 25%, #fdf9e775 60%, transparent 76%);
+  filter: blur(16px);
+}
+.dark .hero-summary::before { background: none; }
+.hero-proof { position: relative; isolation: isolate; }
+.hero-proof::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -2rem -2rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fdf9e766, #fdf9e7c2);
+  filter: blur(16px);
+}
+.dark .hero-proof::before { background: none; }
+@media (max-width: 639px) {
+  .hero-theme-wash { background: linear-gradient(180deg, #fdf9e7b8, #fdf9e7c7 50%, #fdf9e7d6); }
+  .dark .hero-theme-wash { background: linear-gradient(90deg, #12070dc7, #12070d59 60%, #12070d99); }
+  .hero-summary::before { inset: -1.5rem; }
+}
