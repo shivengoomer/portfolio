@@ -87,7 +87,7 @@ export function BendingSkillsMarquee() {
 
   return (
     <section className="relative py-12 sm:py-16 overflow-hidden select-none" aria-label="Skills & Technologies Marquee">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">
+      <div className="mx-auto w-full site-gutter mb-8 sm:mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-border/80 pb-5">
           <div className="space-y-1.5">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-text">Tech I Work With</h2>

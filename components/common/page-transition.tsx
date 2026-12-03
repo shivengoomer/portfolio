@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 type Phase = "idle" | "covering" | "covered" | "revealing";
 
@@ -53,7 +54,7 @@ export function PageTransition() {
       timers.current.push(window.setTimeout(() => {
         setPhase("covered");
         try { router.push(href); } catch { reset(); }
-      }, 520));
+      }, 320));
       // If loading is interrupted, always return control to the current page.
       timers.current.push(window.setTimeout(reset, 12000));
     };
@@ -70,18 +71,30 @@ export function PageTransition() {
     if (!pending.current) return;
     clearTimers();
     setPhase("revealing");
-    timers.current.push(window.setTimeout(reset, 560));
+    timers.current.push(window.setTimeout(reset, 460));
   }, [pathname, clearTimers, reset]);
 
   return <>
     <span className="sr-only" role="status" aria-live="polite">{phase === "idle" ? "" : `Opening ${title}`}</span>
-    {phase !== "idle" && <div className="route-curtain" data-phase={phase} aria-hidden="true">
-      <div className="route-sheets">{Array.from({ length: 5 }, (_, index) => <div key={index} className="route-sheet" style={{ "--sheet-index": index } as CSSProperties} />)}</div>
-      <div className="route-curtain-copy">
-        <span className="route-curtain-eyebrow">Shiven Goomer / Portfolio</span>
-        <span className="route-curtain-title">{title}</span>
-        <span className="route-curtain-line"><span /></span>
+    {phase !== "idle" && <div className="page-route-loader" data-phase={phase} aria-hidden="true">
+      <div className="route-loader-grid" />
+      <div className="route-loader-content">
+        <div className="route-loader-emblem">
+          <span className="route-loader-halo" />
+          <svg className="route-loader-orbit" viewBox="0 0 160 160" fill="none">
+            <circle cx="80" cy="80" r="74" stroke="currentColor" strokeOpacity="0.15" />
+            <circle cx="80" cy="80" r="74" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeDasharray="120 345" />
+            <circle cx="80" cy="6" r="4" fill="currentColor" />
+          </svg>
+          <div className="route-loader-portrait"><Image src="/shiven-avatar.webp" alt="" width={160} height={160} sizes="96px" priority /></div>
+          <span className="route-loader-signature">sg.</span>
+        </div>
+        <span className="route-loader-kicker">A little craft. A new perspective.</span>
+        <span className="route-loader-title">{title}</span>
+        <span className="route-loader-track"><span /></span>
+        <span className="route-loader-note">{phase === "revealing" ? "Ready to explore" : "Bringing it into view"}</span>
       </div>
+      <span className="route-loader-footer">Shiven Goomer / Built with intent</span>
     </div>}
   </>;
 }

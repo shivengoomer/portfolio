@@ -85,7 +85,7 @@ export default function EditorialProjectsShowcase({ primary, primaryOutcomes, se
         <FlagshipProject project={primary} outcomes={primaryOutcomes} reduceMotion={reduceMotion} onInspect={setInspectionProject} />
 
         <section aria-labelledby="featured-engineering" className="space-y-8">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="flex items-center justify-between border-b border-border pb-4">
             <h2 id="featured-engineering" className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-text-muted">Featured engineering work</h2>
           </div>
           <div className="grid gap-8 lg:grid-cols-12">
@@ -96,7 +96,7 @@ export default function EditorialProjectsShowcase({ primary, primaryOutcomes, se
         </section>
 
         <section aria-labelledby="other-projects" className="relative">
-          <div className="mb-6 flex items-end justify-between border-b border-white/10 pb-4">
+          <div className="mb-6 flex items-end justify-between border-b border-border pb-4">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">The archive</p>
               <h2 id="other-projects" className="mt-2 font-heading text-3xl font-bold tracking-tight text-text sm:text-4xl">Other projects, still worth opening.</h2>
@@ -130,7 +130,7 @@ function FlagshipProject({ project, outcomes, onInspect, reduceMotion }: {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-[#16090f] p-3 shadow-[0_32px_100px_rgba(0,0,0,0.45)] sm:p-5"
+      className="relative overflow-hidden rounded-[2rem] border border-border bg-surface p-3 shadow-[var(--card-shadow)] sm:p-5"
     >
       <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-accent/10 blur-3xl" />
       <div className="relative grid gap-8 lg:grid-cols-[0.88fr_1.45fr] lg:items-end lg:gap-12 lg:p-8">
@@ -139,7 +139,7 @@ function FlagshipProject({ project, outcomes, onInspect, reduceMotion }: {
           <h2 className="mt-5 max-w-lg font-heading text-4xl font-extrabold uppercase leading-[0.9] tracking-tight text-text sm:text-5xl lg:text-4xl xl:text-5xl 2xl:text-6xl">{project.companyName}</h2>
           <p className="mt-5 max-w-md text-lg leading-snug text-text-muted">{project.shortDescription}</p>
           {outcomes.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-white/10 py-4 font-mono text-xs text-text-muted">
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 border-y border-border py-4 font-mono text-xs text-text-muted">
               {outcomes.map(({ value, label }) => (
                 <span key={label}><b className="block text-base text-text">{value}</b>{label}</span>
               ))}
@@ -163,7 +163,7 @@ function FeaturedProjectShowcase({ project, index, onInspect, reduceMotion }: { 
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ delay: index * 0.1, duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-      className={cn("group relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#16090f]", index === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-14")}
+      className={cn("group relative overflow-hidden rounded-[1.6rem] border border-border bg-surface", index === 0 ? "lg:col-span-7" : "lg:col-span-5 lg:mt-14")}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-32 opacity-30 blur-3xl" style={{ background: accent }} />
       <ProjectImage project={project} onInspect={onInspect} className="mx-3 mt-3 sm:mx-5 sm:mt-5" />
@@ -179,10 +179,10 @@ function FeaturedProjectShowcase({ project, index, onInspect, reduceMotion }: { 
 
 function ProjectImage({ project, onInspect, priority = false, large = false, className = "" }: { project: ProjectInterface; onInspect: (project: ProjectInterface) => void; priority?: boolean; large?: boolean; className?: string }) {
   return (
-    <div className={cn("group/image relative overflow-hidden rounded-[1.1rem] border border-white/10 bg-black shadow-[0_24px_60px_rgba(0,0,0,0.42)]", large ? "aspect-[16/10]" : "aspect-[16/9]", className)}>
+    <div className={cn("group/image relative overflow-hidden rounded-[1.1rem] border border-border bg-black shadow-[0_24px_60px_rgba(0,0,0,0.42)]", large ? "aspect-[16/10]" : "aspect-[16/9]", className)}>
       <Image src={projectImage(project)} alt={`${project.companyName} product interface`} fill priority={priority} sizes={large ? "(max-width: 1024px) 100vw, 62vw" : "(max-width: 1024px) 100vw, 52vw"} className="object-cover object-top transition-transform duration-700 ease-out group-hover/image:scale-[1.035]" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-      <button type="button" onClick={() => onInspect(project)} className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 backdrop-blur transition-all group-hover/image:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+      <button type="button" onClick={() => onInspect(project)} className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-border bg-black/50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-white opacity-0 backdrop-blur transition-all group-hover/image:opacity-100 focus:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
         <Maximize2 className="h-3 w-3" /> Inspect
       </button>
     </div>
@@ -190,22 +190,22 @@ function ProjectImage({ project, onInspect, priority = false, large = false, cla
 }
 
 function EditorialProjectList({ projects, onPreviewMove, onPreviewEnd, onInspect }: { projects: ProjectInterface[]; onPreviewMove: (event: React.MouseEvent<HTMLAnchorElement>, project: ProjectInterface) => void; onPreviewEnd: () => void; onInspect: (project: ProjectInterface) => void }) {
-  return <div className="divide-y divide-white/10 border-y border-white/10">{projects.map((project, index) => (
-    <Link key={project.id} href={`/projects/${project.id}`} onMouseMove={(event) => onPreviewMove(event, project)} onMouseLeave={onPreviewEnd} onFocus={(event) => onPreviewMove(event as unknown as React.MouseEvent<HTMLAnchorElement>, project)} onBlur={onPreviewEnd} className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-4 px-2 py-5 transition-colors hover:bg-[#260f19] focus:bg-[#260f19] focus:outline-none focus-visible:ring-1 focus-visible:ring-accent sm:grid-cols-[52px_minmax(180px,0.7fr)_1.4fr_auto] sm:gap-6 sm:px-5">
+  return <div className="divide-y divide-border border-y border-border">{projects.map((project, index) => (
+    <Link key={project.id} href={`/projects/${project.id}`} onMouseMove={(event) => onPreviewMove(event, project)} onMouseLeave={onPreviewEnd} onFocus={(event) => onPreviewMove(event as unknown as React.MouseEvent<HTMLAnchorElement>, project)} onBlur={onPreviewEnd} className="group relative grid grid-cols-[auto_1fr_auto] items-center gap-4 px-2 py-5 transition-colors hover:bg-surface-2 focus:bg-surface-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-accent sm:grid-cols-[52px_minmax(180px,0.7fr)_1.4fr_auto] sm:gap-6 sm:px-5">
       <span className="font-mono text-xs text-text-muted">{String(index + 1).padStart(2, "0")}</span>
       <span className="font-heading text-lg font-bold uppercase tracking-tight text-text sm:text-xl">{project.companyName}</span>
       <span className="hidden text-sm text-text-muted sm:block">{shortCopy(project)}</span>
       <span className="hidden font-mono text-[11px] uppercase tracking-wider text-text-muted md:block">{projectCategory(project)} / {projectYear(project)}</span>
       <ArrowRight className="h-4 w-4 text-text-muted transition-all duration-300 group-hover:translate-x-1.5 group-hover:text-accent" />
-      <span className="col-span-3 mt-1 overflow-hidden rounded-xl border border-white/10 sm:hidden"><Image src={projectImage(project)} alt="" width={800} height={450} className="h-auto w-full object-cover" /></span>
+      <span className="col-span-3 mt-1 overflow-hidden rounded-xl border border-border sm:hidden"><Image src={projectImage(project)} alt="" width={800} height={450} className="h-auto w-full object-cover" /></span>
     </Link>
   ))}</div>;
 }
 
 function FloatingProjectPreview({ project, cursor, reduceMotion }: { project: ProjectInterface | null; cursor: { x: number; y: number }; reduceMotion: boolean | null }) {
-  return <AnimatePresence>{project && <motion.div initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ type: "spring", stiffness: 280, damping: 25 }} className="pointer-events-none fixed z-50 hidden w-[420px] overflow-hidden rounded-2xl border border-white/15 bg-[#170a11] shadow-[0_30px_80px_rgba(0,0,0,0.62)] md:block" style={{ left: cursor.x, top: cursor.y, transform: "perspective(1000px) rotateY(-3deg) rotateX(1deg)" }}><div className="relative aspect-[16/10]"><Image src={projectImage(project)} alt="" fill sizes="420px" className="object-cover object-top" /></div><div className="flex items-center justify-between px-4 py-3"><span className="font-heading text-sm font-bold uppercase text-text">{project.companyName}</span><span className="font-mono text-[10px] text-accent">OPEN ↗</span></div></motion.div>}</AnimatePresence>;
+  return <AnimatePresence>{project && <motion.div initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ type: "spring", stiffness: 280, damping: 25 }} className="pointer-events-none fixed z-50 hidden w-[420px] overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_30px_80px_rgba(0,0,0,0.62)] md:block" style={{ left: cursor.x, top: cursor.y, transform: "perspective(1000px) rotateY(-3deg) rotateX(1deg)" }}><div className="relative aspect-[16/10]"><Image src={projectImage(project)} alt="" fill sizes="420px" className="object-cover object-top" /></div><div className="flex items-center justify-between px-4 py-3"><span className="font-heading text-sm font-bold uppercase text-text">{project.companyName}</span><span className="font-mono text-[10px] text-accent">OPEN ↗</span></div></motion.div>}</AnimatePresence>;
 }
 
 function ProjectInspection({ project, onClose }: { project: ProjectInterface | null; onClose: () => void }) {
-  return <AnimatePresence>{project && <motion.div role="dialog" aria-modal="true" aria-label={`${project.companyName} screenshot`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}><motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} className="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-white/15 bg-[#15090f] p-2 shadow-2xl" onClick={(event) => event.stopPropagation()}><Image src={projectImage(project)} alt={`${project.companyName} full-size product interface`} width={1800} height={1100} className="max-h-[82vh] w-full rounded-xl object-contain" /><button type="button" onClick={onClose} className="absolute right-5 top-5 rounded-full border border-white/15 bg-black/60 p-2 text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close full-size preview"><X className="h-4 w-4" /></button></motion.div></motion.div>}</AnimatePresence>;
+  return <AnimatePresence>{project && <motion.div role="dialog" aria-modal="true" aria-label={`${project.companyName} screenshot`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[100] grid place-items-center bg-black/80 p-4 backdrop-blur-sm" onClick={onClose}><motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} className="relative max-h-[92vh] w-full max-w-6xl overflow-hidden rounded-2xl border border-border bg-surface p-2 shadow-2xl" onClick={(event) => event.stopPropagation()}><Image src={projectImage(project)} alt={`${project.companyName} full-size product interface`} width={1800} height={1100} className="max-h-[82vh] w-full rounded-xl object-contain" /><button type="button" onClick={onClose} className="absolute right-5 top-5 rounded-full border border-border bg-black/60 p-2 text-white hover:bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-accent" aria-label="Close full-size preview"><X className="h-4 w-4" /></button></motion.div></motion.div>}</AnimatePresence>;
 }

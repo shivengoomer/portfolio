@@ -14,6 +14,7 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { DeliveryFramework } from "@/components/common/delivery-framework";
 import { HackathonsShowcase } from "@/components/home/hackathons-showcase";
+import { PhotoStack } from "@/components/home/photo-stack";
 import { HeroConcept } from "@/components/home/hero-concept";
 
 // ─── Scroll-reveal wrapper ────────────────────────────────────────────────────
@@ -96,7 +97,7 @@ export default function IndexPage() {
             className="scroll-mt-20 site-gutter py-8 md:py-20"
             aria-labelledby="github-city-title"
           >
-            <div className="mx-auto max-w-6xl space-y-4 sm:space-y-6">
+            <div className="mx-auto max-w-[1400px] space-y-4 sm:space-y-6">
               {/* Section heading */}
               <Reveal y={24} delay={0.05}>
                 <div className="max-w-2xl space-y-2 sm:space-y-3">
@@ -131,6 +132,8 @@ export default function IndexPage() {
 
         {/* ── TIMELINE: HACKATHONS, EVENTS & CERTIFICATES ── */}
         <HackathonsShowcase />
+
+        <PhotoStack />
       </div>
     </ClientPageWrapper>
   );

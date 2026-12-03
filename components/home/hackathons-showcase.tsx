@@ -37,6 +37,7 @@ interface UnifiedShowcaseItem {
   organization: string;
   description: string;
   link?: string;
+  logo?: string;
   badgeType?: "mentor" | "organizer" | "winner" | "cert";
 }
 
@@ -73,6 +74,7 @@ export function HackathonsShowcase() {
           : idx === 1
           ? "/events/build-up-ideathon.webp"
           : "/events/digital-cyberhunt-ctf.jpg",
+      logo: cert.logo,
       title: cert.repo,
       subtitle: `${cert.repoOwner} · Certified Credential`,
       tag: "Verified Credential",
@@ -100,7 +102,7 @@ export function HackathonsShowcase() {
 
   return (
     <section className="relative site-gutter py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="mx-auto max-w-[1400px] space-y-8">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2">
@@ -113,12 +115,12 @@ export function HackathonsShowcase() {
             </h2>
             <p className="max-w-xl text-sm sm:text-base text-text-muted leading-relaxed">
               Hackathons organized, campus leadership, technical mentorship, and verified certifications.
-              Hover or click any capsule to expand the dossier.
+              <span className="hidden sm:inline">Hover or click any capsule to expand the dossier.</span><span className="sm:hidden">Tap a card to explore.</span>
             </p>
           </div>
 
           {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-border bg-surface p-1.5 text-xs font-mono">
+          <div className="credentials-filters grid grid-cols-2 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 text-xs font-mono sm:flex sm:flex-wrap sm:rounded-full" aria-label="Filter credentials">
             {(
               [
                 { id: "all", label: "All Works" },
@@ -129,9 +131,10 @@ export function HackathonsShowcase() {
             ).map((tab) => (
               <button
                 key={tab.id}
+                aria-pressed={activeCategory === tab.id}
                 onClick={() => handleCategoryChange(tab.id)}
                 className={cn(
-                  "rounded-full px-3 py-1.5 transition-all duration-200 whitespace-nowrap",
+                  "rounded-xl sm:rounded-full px-2.5 sm:px-3 py-2.5 sm:py-1.5 transition-all duration-200 whitespace-nowrap",
                   activeCategory === tab.id
                     ? "bg-accent text-white font-semibold shadow-sm"
                     : "text-text-muted hover:text-text hover:bg-surface-2"
@@ -144,7 +147,21 @@ export function HackathonsShowcase() {
         </div>
 
         {/* ── CAPSULE STRIP GALLERY ACCORDION ── */}
-        <div className="relative w-full overflow-x-auto pb-4 pt-2 no-scrollbar">
+        <div className="credentials-mobile-gallery -mx-1 flex snap-x snap-mandatory gap-3 overflow-x-auto px-1 pb-4 md:hidden" aria-label="Events and credentials">
+          {filteredItems.slice(0, 8).map((item) => <article key={item.id} className="w-[90%] shrink-0 snap-start overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className={cn("relative aspect-[16/10] overflow-hidden", item.category === "certifications" ? "grid place-items-center bg-white p-8" : "bg-surface-2")}>
+              {item.category === "certifications" ? <img src={item.logo} alt={`${item.organization} logo`} className="max-h-20 max-w-[75%] object-contain" /> : <Image src={item.src} alt={item.title} fill sizes="85vw" className="object-cover" />}
+            </div>
+            <div className="p-4">
+              <p className="text-xs font-semibold text-accent">{item.organization}</p>
+              <h3 className="mt-2 text-xl leading-tight text-text">{item.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-text-muted">{item.date}</p>
+              <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-text-muted">{item.category === "certifications" ? item.subtitle : item.description}</p>
+              {item.category === "certifications" ? <a href={item.link} target="_blank" rel="noreferrer" className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-accent px-5 text-sm font-semibold text-white">View credential</a> : <button type="button" onClick={() => setSelectedItem(item)} className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-white"><Maximize2 className="h-4 w-4" aria-hidden="true" /> Preview</button>}
+            </div>
+          </article>)}
+        </div>
+        <div className="relative hidden w-full overflow-x-auto pb-4 pt-2 no-scrollbar md:block">
           <div className="flex items-stretch gap-2.5 sm:gap-3 h-[380px] sm:h-[430px] min-w-[720px] md:min-w-0">
             {filteredItems.slice(0, 8).map((item, index) => {
               const isExpanded = activeIndex === index;
@@ -293,9 +310,9 @@ export function HackathonsShowcase() {
         </div>
 
         {/* Bottom Archive Nav */}
-        <div className="flex items-center justify-between pt-2">
+        <div className="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-xs text-text-muted">
-            Hover or tap to reveal authentic credentials and tenure recognition
+            <span className="hidden md:inline">Hover or tap to reveal authentic credentials and tenure recognition</span><span className="md:hidden">Swipe to explore events and credentials</span>
           </p>
           <Link
             href="/cert"

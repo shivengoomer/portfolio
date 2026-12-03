@@ -61,7 +61,7 @@ export default function ProjectDetailView({
         />
 
         {/* Thin accent divider */}
-        <div className="mx-auto max-w-6xl site-gutter">
+        <div className="mx-auto w-full site-gutter">
           <div className="h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
         </div>
 

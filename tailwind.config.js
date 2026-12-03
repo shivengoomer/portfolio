@@ -70,10 +70,10 @@ module.exports = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
-        heading: ["var(--font-oswald)", "Oswald", "sans-serif"],
-        oswald: ["var(--font-oswald)", "Oswald", "sans-serif"],
-        serif: ["var(--font-serif)", "Instrument Serif", "Georgia", "serif"],
-        mono: ["var(--font-mono)", ...defaultTheme.fontFamily.mono],
+        heading: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        oswald: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
+        serif: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
+        mono: ["var(--font-sans)", ...defaultTheme.fontFamily.sans],
       },
       borderRadius: {
         lg: "var(--radius)",

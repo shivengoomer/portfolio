@@ -12,60 +12,10 @@ import { cn } from "@/lib/utils";
 import { ModalProvider } from "@/providers/modal-provider";
 
 const fontSans = localFont({
-  src: [
-    {
-      path: "../assets/fonts/Inter-Regular.ttf",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../assets/fonts/Inter-Bold.ttf",
-      weight: "700",
-      style: "normal",
-    },
-  ],
+  src: "../assets/fonts/Outfit-Variable.ttf",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-sans",
-  display: "swap",
-});
-
-const fontOswald = localFont({
-  src: [
-    {
-      path: "../assets/fonts/Oswald-500.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../assets/fonts/Oswald-600.woff2",
-      weight: "600",
-      style: "normal",
-    },
-  ],
-  variable: "--font-oswald",
-  display: "swap",
-});
-
-const fontSerif = localFont({
-  src: [
-    {
-      path: "../assets/fonts/InstrumentSerif-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../assets/fonts/InstrumentSerif-Italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-serif",
-  display: "swap",
-});
-
-
-const fontHeading = localFont({
-  src: "../assets/fonts/CalSans-SemiBold.woff2",
-  variable: "--font-heading",
   display: "swap",
 });
 
@@ -117,10 +67,7 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen font-sans antialiased",
-          fontSans.variable,
-          fontHeading.variable,
-          fontOswald.variable,
-          fontSerif.variable
+          fontSans.variable
         )}
       >
         <ThemeProvider

@@ -73,7 +73,7 @@ export default function ProjectHero({
         aria-hidden
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl site-gutter pt-24 pb-12 sm:pt-28 lg:pt-32">
+      <div className="relative z-10 mx-auto w-full site-gutter pt-24 pb-12 sm:pt-28 lg:pt-32">
         {/* Breadcrumb + pager */}
         <div className="flex items-center justify-between mb-10">
           <Link
@@ -255,7 +255,7 @@ export default function ProjectHero({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] overflow-hidden bg-[#12070d]/95 backdrop-blur-sm"
+            className="fixed inset-0 z-[100] overflow-hidden bg-bg backdrop-blur-sm"
             aria-live="polite"
           >
             <div className="absolute inset-0 opacity-35 [background-image:radial-gradient(rgba(242,92,42,0.3)_1px,transparent_1px)] [background-size:24px_24px]" />
@@ -268,7 +268,7 @@ export default function ProjectHero({
               <PlaneTakeoff className="h-24 w-24 -rotate-12 drop-shadow-[0_0_30px_rgba(242,92,42,0.85)] sm:h-32 sm:w-32" strokeWidth={1.4} />
               <div className="absolute right-full top-1/2 h-1 w-[42vw] -translate-y-1/2 bg-gradient-to-l from-accent/90 via-orange-300/35 to-transparent blur-[2px]" />
             </motion.div>
-            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="absolute bottom-12 left-1/2 -translate-x-1/2 font-mono text-xs uppercase tracking-[0.28em] text-[#f8e7d7]">Launching live demo</motion.p>
+            <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="absolute bottom-12 left-1/2 -translate-x-1/2 font-mono text-xs uppercase tracking-[0.28em] text-text">Launching live demo</motion.p>
           </motion.div>
         )}
       </AnimatePresence>

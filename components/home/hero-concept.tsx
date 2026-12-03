@@ -13,7 +13,7 @@ export function HeroConcept() {
         <div className="hero-bottom-wash absolute inset-x-0 bottom-0 h-48" />
       </div>
 
-      <div className="hero-content mx-auto w-full max-w-[1440px]">
+      <div className="hero-content mx-auto w-full max-w-[1400px]">
         <motion.div initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="hero-eyebrow flex flex-wrap items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.13em] text-[var(--hero-muted)] sm:text-sm">
           <p>Software engineer <span className="mx-2 text-[#f25c2a]">/</span> Product-minded builder</p>
           <span className="hidden sm:block">Full stack · Applied AI · Systems</span>

@@ -26,7 +26,7 @@ export default function PageContainer({
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl space-y-8">
+        <div className="relative z-10 mx-auto max-w-[1400px] space-y-8">
           <PageHeader title={title} description={description} />
           <div>{children}</div>
         </div>

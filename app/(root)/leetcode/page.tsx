@@ -150,7 +150,7 @@ export default function LeetCodePage() {
           aria-hidden="true"
         />
 
-        <div className="relative z-10 mx-auto max-w-6xl space-y-8">
+        <div className="relative z-10 mx-auto max-w-[1400px] space-y-8">
           <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white/85 p-6 shadow-sm backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/85 sm:p-8 lg:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="max-w-3xl">

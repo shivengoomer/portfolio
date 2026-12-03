@@ -75,9 +75,9 @@ export function ProjectList({ projects, className }: ProjectListProps) {
                 if (container) setPointerPos({ x: container.width * 0.75, y: row.top - container.top + row.height / 2 });
               }}
               onBlur={() => setActiveProject(null)}
-              className={cn("group flex min-w-0 items-center justify-between gap-6 rounded-2xl px-6 py-8 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", hovered ? "bg-[#251221]/80" : "hover:bg-[#251221]/40")}>
+              className={cn("group flex min-w-0 items-center justify-between gap-6 rounded-2xl px-6 py-8 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-accent", hovered ? "bg-surface-2" : "hover:bg-surface-2")}>
               <div className="min-w-0 max-w-xl space-y-2">
-                <h3 className={cn("font-heading text-3xl font-bold leading-tight tracking-tight lg:text-4xl", hovered ? "text-white" : "text-text group-hover:text-white")}>{project.name}</h3>
+                <h3 className={cn("font-heading text-3xl font-bold leading-tight tracking-tight lg:text-4xl", hovered ? "text-text" : "text-text group-hover:text-text")}>{project.name}</h3>
                 <p className="text-base leading-relaxed text-text-muted">{project.description}</p>
               </div>
               <span className={cn("shrink-0 font-mono text-sm", hovered ? "text-accent" : "text-text-muted")}>{project.year}</span>

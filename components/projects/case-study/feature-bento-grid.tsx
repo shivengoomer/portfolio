@@ -62,7 +62,7 @@ export default function FeatureBentoGrid({ features }: FeatureBentoGridProps) {
 
   return (
     <section id="features" className="py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl site-gutter">
+      <div className="mx-auto w-full site-gutter">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}

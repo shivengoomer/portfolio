@@ -30,7 +30,7 @@ export function CertificatesShowcase() {
 
   return (
     <section className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-      <div className="mx-auto max-w-6xl space-y-8">
+      <div className="mx-auto max-w-[1400px] space-y-8">
         {/* Header */}
         <div className="flex items-end justify-between">
           <div className="space-y-1">

@@ -226,7 +226,7 @@ export default function InteractiveArchitecture({
 
   return (
     <section id="architecture" className="py-16 sm:py-24 border-t border-border">
-      <div className="mx-auto max-w-6xl site-gutter">
+      <div className="mx-auto w-full site-gutter">
         {/* Header */}
         <div className="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">

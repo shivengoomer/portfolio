@@ -125,7 +125,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
       className="relative site-gutter py-16 md:py-24 select-none"
       aria-labelledby="featured-projects-title"
     >
-      <div className="mx-auto max-w-6xl space-y-7 sm:space-y-12">
+      <div className="mx-auto max-w-[1400px] space-y-7 sm:space-y-12">
         
         {/* ── SECTION HEADER (Clean, Confident, Editorial with Hand-Drawn Swash) ── */}
         <div className="flex flex-col gap-4 border-b border-border/80 pb-6 sm:flex-row sm:items-end sm:justify-between">

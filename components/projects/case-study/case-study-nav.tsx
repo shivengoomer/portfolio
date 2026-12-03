@@ -108,7 +108,7 @@ export default function CaseStudyNavigation() {
           <AnimatePresence>
             {mobileOpen && (
               <div className="absolute bottom-[calc(100%+12px)] left-1/2 w-52 -translate-x-1/2">
-                <motion.div initial={{ opacity: 0, y: 12, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.96 }} transition={{ duration: 0.18 }} className="rounded-2xl border border-white/10 bg-[#1a0d18]/95 p-2 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                <motion.div initial={{ opacity: 0, y: 12, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.96 }} transition={{ duration: 0.18 }} className="rounded-2xl border border-border bg-surface p-2 shadow-[0_14px_38px_rgba(0,0,0,0.45)] backdrop-blur-xl">
                   <div className="grid grid-cols-1 gap-1">
                     {SECTIONS.map(({ id, label }) => (
                       <button key={id} onClick={() => scrollTo(id)} className={cn("rounded-xl px-3 py-2.5 text-left font-mono text-[11px] transition-colors", active === id ? "bg-accent text-white" : "text-text-muted hover:bg-white/5 hover:text-text")}>
@@ -120,7 +120,7 @@ export default function CaseStudyNavigation() {
               </div>
             )}
           </AnimatePresence>
-          <button type="button" onClick={() => setMobileOpen((open) => !open)} aria-expanded={mobileOpen} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#1a0d18]/95 px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f8e7d7] shadow-[0_8px_28px_rgba(0,0,0,0.38)] backdrop-blur-xl transition-transform active:scale-95">
+          <button type="button" onClick={() => setMobileOpen((open) => !open)} aria-expanded={mobileOpen} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-text shadow-[0_8px_28px_rgba(0,0,0,0.38)] backdrop-blur-xl transition-transform active:scale-95">
             <Compass className="h-3.5 w-3.5 text-accent" />
             {SECTIONS.find((section) => section.id === active)?.label || "Sections"}
             <ChevronUp className={cn("h-3.5 w-3.5 text-text-muted transition-transform", mobileOpen && "rotate-180")} />
