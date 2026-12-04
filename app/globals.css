@@ -76,6 +76,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
     color-scheme: light dark;
   }
 
@@ -1320,4 +1321,9 @@ body { --font-display: var(--font-sans); }
 @media (max-width: 639px) {
   .architecture-flow-stage { height: 420px; }
   .home-project-systems #home-systems-heading { font-size: 2rem; line-height: 1.12; }
+}
+
+/* Shared native scrolling for page anchors and nested navigation panels. */
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-menu, .architecture-inspector { scroll-behavior: smooth; }
 }

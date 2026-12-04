@@ -9,6 +9,7 @@ import { DeliveryFramework } from "@/components/common/delivery-framework";
 import { HackathonsShowcase } from "@/components/home/hackathons-showcase";
 import { PhotoStack } from "@/components/home/photo-stack";
 import { HomeProjectSystems } from "@/components/home/home-project-systems";
+import { GitHubContributionTapestry } from "@/components/github/github-contribution-tapestry";
 import { HeroConcept } from "@/components/home/hero-concept";
 
 // ─── Main page ────────────────────────────────────────────────────────────────
@@ -45,9 +46,12 @@ export default function IndexPage() {
 
         <DeliveryFramework />
 
+        <GitHubContributionTapestry />
+
         <HomeSkillsMarquee />
 
         {/* ── TIMELINE: HACKATHONS, EVENTS & CERTIFICATES ── */}
+
         <HackathonsShowcase />
 
         <PhotoStack />
