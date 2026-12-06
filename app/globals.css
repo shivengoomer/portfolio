@@ -1145,7 +1145,7 @@ h1, h2, h3, h4, .simple-experience-company, .route-loader-title {
 .photo-stack-image { position: relative; aspect-ratio: 4 / 4.4; overflow: hidden; border-radius: 2px; background: #e4d9ba; }
 .photo-stack-caption { display: flex; align-items: center; justify-content: space-between; padding: 15px 5px 17px; font-size: 14px; font-weight: 500; }
 .photo-stack-caption > span:last-child { font-family: var(--font-display), sans-serif; font-size: 23px; color: #c2410f; letter-spacing: -0.08em; }
-.photo-stack-sticker { position: absolute; right: -15px; top: 22px; z-index: 10; display: grid; place-content: center; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: white; font-family: var(--font-display), sans-serif; font-size: 19px; text-align: center; line-height: 1; transform: rotate(12deg); pointer-events: none; box-shadow: 0 5px 14px #170a1026; }
+.photo-stack-sticker { position: absolute; right: -15px; top: 22px; z-index: 30; display: grid; place-content: center; width: 88px; height: 88px; border-radius: 50%; background: var(--accent); color: white; font-family: var(--font-display), sans-serif; font-size: 19px; text-align: center; line-height: 1; transform: rotate(12deg); pointer-events: none; box-shadow: 0 5px 14px #170a1026; }
 .photo-stack-meta { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 370px; margin: 20px auto 0; font-size: 14px; color: var(--text-muted); }
 .photo-stack-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .photo-stack-card:focus-visible, .photo-shuffle-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; }
