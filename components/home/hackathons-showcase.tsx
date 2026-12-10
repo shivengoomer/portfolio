@@ -104,7 +104,7 @@ export function HackathonsShowcase() {
     <section className="relative site-gutter py-16 sm:py-20 lg:py-24">
       <div className="mx-auto max-w-[1400px] space-y-8">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
               <Trophy className="h-3.5 w-3.5" />
@@ -115,12 +115,12 @@ export function HackathonsShowcase() {
             </h2>
             <p className="max-w-xl text-sm sm:text-base text-text-muted leading-relaxed">
               Hackathons organized, campus leadership, technical mentorship, and verified certifications.
-              <span className="hidden sm:inline">Hover or click any capsule to expand the dossier.</span><span className="sm:hidden">Tap a card to explore.</span>
+              <span className="hidden sm:inline"> Hover or click any capsule to expand the dossier.</span><span className="sm:hidden"> Tap a card to explore.</span>
             </p>
           </div>
 
           {/* Category Tabs */}
-          <div className="credentials-filters grid grid-cols-2 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 text-xs font-mono sm:flex sm:flex-wrap sm:rounded-full" aria-label="Filter credentials">
+          <div className="credentials-filters grid grid-cols-2 gap-1.5 rounded-2xl border border-border bg-surface p-1.5 text-xs font-mono sm:inline-flex sm:w-fit sm:flex-nowrap sm:shrink-0 sm:rounded-full" aria-label="Filter credentials">
             {(
               [
                 { id: "all", label: "All Works" },

@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { useInView } from "framer-motion";
-import { Workflow } from "lucide-react";
+import { ChevronDown, Workflow } from "lucide-react";
 import { rankedProjects } from "@/config/projects";
 import { deriveFallbackCaseStudy, getCaseStudyData } from "@/config/case-study-data";
 
@@ -28,7 +28,15 @@ export function HomeProjectSystems() {
     <div className="mx-auto max-w-[1400px]">
       <div className="mb-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <header className="max-w-2xl"><p className="mb-3 flex items-center gap-2 text-sm font-semibold text-accent"><Workflow className="h-4 w-4" aria-hidden="true" /> Inside the build</p><h2 id="home-systems-heading" className="text-4xl leading-[1.08] text-text sm:text-5xl">How my projects work<span className="text-accent">.</span></h2><p className="mt-4 max-w-xl text-base leading-relaxed text-text-muted">Pick a project. Follow the flow. Tap a technology to see the part it plays.</p></header>
-        <div className="home-system-select"><label htmlFor="home-system-project">Explore all {rankedProjects.length} projects</label><select id="home-system-project" value={project.id} onChange={(event) => setActiveId(event.target.value)}>{rankedProjects.map((item) => <option key={item.id} value={item.id}>{item.companyName}</option>)}</select></div>
+        <div className="home-system-select">
+          <label htmlFor="home-system-project">Explore all {rankedProjects.length} projects</label>
+          <div className="relative">
+            <select id="home-system-project" value={project.id} onChange={(event) => setActiveId(event.target.value)}>
+              {rankedProjects.map((item) => <option key={item.id} value={item.id}>{item.companyName}</option>)}
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" aria-hidden="true" />
+          </div>
+        </div>
       </div>
       <div className="home-system-projects" role="group" aria-label="Featured project architectures">{featured.map((item) => <button type="button" key={item.id} aria-pressed={item.id === project.id} onClick={() => setActiveId(item.id)}>{shortNames[item.id] || item.companyName}</button>)}</div>
       <div className="home-system-summary"><div><h3 aria-live="polite" className="text-xl text-text sm:text-2xl">{project.companyName}</h3><p className="mt-2 max-w-3xl text-sm leading-relaxed text-text-muted sm:text-base">{project.shortDescription}</p></div><Link className="simple-experience-link shrink-0 py-3 text-sm font-semibold" href={`/projects/${project.id}`}>Read case study</Link></div>
