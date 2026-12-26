@@ -5,17 +5,35 @@ import { createPortal } from "react-dom";
 import { ReactFlow, BaseEdge, EdgeLabelRenderer, getBezierPath, getSmoothStepPath, Background, BackgroundVariant, Handle, MarkerType, Position, useNodesState, type Edge, type EdgeProps, type Node, type NodeProps, type ReactFlowInstance } from "@xyflow/react";
 import dagre from "dagre";
 import { useReducedMotion } from "framer-motion";
-import { Cpu, Database, FileSearch, GitBranch, Layers, Maximize2, Minimize2, Pause, Play, RotateCcw, Send, ShieldCheck, Workflow, X, ZoomIn, ZoomOut, CreditCard, Sparkles, Wifi, Globe, Code2, Terminal, BarChart3, ImageIcon, ScanFace } from "lucide-react";
-import { SiNextdotjs, SiFastapi, SiRedis, SiMongodb, SiExpress, SiTradingview, SiNumpy, SiPytest, SiClerk, SiWhatsapp, SiStripe, SiSupabase, SiReact, SiNodedotjs, SiPostgresql, SiDocker, SiGoogledrive, SiWebrtc, SiSqlite, SiJavascript, SiYoutube, SiSocketdotio, SiGooglegemini } from "react-icons/si";
+import { Cpu, Database, FileSearch, GitBranch, Layers, Maximize2, Minimize2, Pause, Play, RotateCcw, Send, ShieldCheck, Workflow, X, ZoomIn, ZoomOut, CreditCard, Sparkles, Wifi, Globe, Code2, Terminal, BarChart3, ImageIcon, ScanFace, Brain, CircleCheck } from "lucide-react";
+import { SiNextdotjs, SiFastapi, SiRedis, SiMongodb, SiExpress, SiTradingview, SiNumpy, SiPytest, SiClerk, SiWhatsapp, SiStripe, SiSupabase, SiReact, SiNodedotjs, SiPostgresql, SiDocker, SiGoogledrive, SiWebrtc, SiSqlite, SiJavascript, SiYoutube, SiSocketdotio, SiGooglegemini, SiUpstash, SiSharp, SiResend, SiN8N, SiPython, SiTypescript } from "react-icons/si";
 import { type ArchEdge, type ArchNode } from "@/config/case-study-data";
 import "@xyflow/react/dist/style.css";
 
-function TechIcon({ node, className = "h-5 w-5" }: { node: ArchNode; className?: string }) {
+const BRAND_COLORS = new Map<typeof SiNextdotjs | typeof Cpu, string>([
+  [SiNextdotjs, "var(--text)"], [SiReact, "#22A9CE"], [SiNodedotjs, "#5FA04E"],
+  [SiStripe, "#635BFF"], [SiSupabase, "#3ECF8E"], [SiUpstash, "#00A67E"],
+  [SiSharp, "#74A52C"], [SiResend, "var(--text)"], [SiRedis, "#DC382D"],
+  [SiPostgresql, "#527DBA"], [SiMongodb, "#47A248"], [SiFastapi, "#009688"],
+  [SiN8N, "#EA4B71"], [SiDocker, "#2496ED"], [SiPython, "#3776AB"],
+  [SiTypescript, "#3178C6"], [SiJavascript, "#D2A000"],
+  [SiWhatsapp, "#25A963"], [SiGooglegemini, "#5C79F7"],
+  [SiSqlite, "#0F80CC"], [SiExpress, "var(--text)"], [SiSocketdotio, "var(--text)"],
+  [SiWebrtc, "#4979BF"], [SiGoogledrive, "#188038"], [SiYoutube, "#FF0033"],
+  [SiTradingview, "#2962FF"], [SiNumpy, "#4D77CF"], [SiPytest, "#009FE3"],
+  [SiClerk, "#6C47FF"],
+]);
+
+function TechIcon({ node }: { node: ArchNode }) {
   const key = `${node.iconKey || node.id} ${node.tech}`.toLowerCase();
-  const Icon = key.includes("next") ? SiNextdotjs
+  const Icon = key.includes("node.js") || key.includes("nodejs") ? SiNodedotjs
+    : key.includes("next") ? SiNextdotjs
     : key.includes("fastapi") ? SiFastapi
     : key.includes("supabase") ? SiSupabase
     : key.includes("stripe") ? SiStripe
+    : key.includes("upstash") ? SiUpstash
+    : key.includes("sharp") ? SiSharp
+    : key.includes("resend") ? SiResend
     : key.includes("redis") || key.includes("bullmq") ? SiRedis
     : key.includes("mongodb") ? SiMongodb
     : key.includes("postgres") ? SiPostgresql
@@ -33,10 +51,11 @@ function TechIcon({ node, className = "h-5 w-5" }: { node: ArchNode; className?:
     : key.includes("clerk") ? SiClerk
     : key.includes("whatsapp") || key.includes("baileys") ? SiWhatsapp
     : key.includes("react") ? SiReact
-    : key.includes("node.js") || key.includes("nodejs") ? SiNodedotjs
+    : key.includes("typescript") ? SiTypescript
     : key.includes("javascript") ? SiJavascript
     : key.includes("jwt") || key.includes("shield") || key.includes("authentication") ? ShieldCheck
-    : key.includes("n8n") || key.includes("workflow") ? Workflow
+    : key.includes("n8n") ? SiN8N
+    : key.includes("workflow") ? Workflow
     : key.includes("websocket") ? Wifi
     : key.includes("terminal") || key.includes("shell") ? Terminal
     : key.includes("chart") ? BarChart3
@@ -46,27 +65,42 @@ function TechIcon({ node, className = "h-5 w-5" }: { node: ArchNode; className?:
     : key.includes("globe") ? Globe
     : key.includes("file") || key.includes("search") || key.includes("nlp") ? FileSearch
     : key.includes("send") || key.includes("email") || key.includes("resend") ? Send
+    : key.includes("brain") ? Brain
+    : key.includes("check") ? CircleCheck
+    : key.includes("credit") ? CreditCard
     : key.includes("llm") || key.includes("groq") ? Sparkles
     : key.includes("layer") || key.includes("worker") || key.includes("canvas") ? Layers
     : key.includes("router") ? GitBranch
     : key.includes("database") || key.includes("storage") ? Database
+    : key.includes("python") ? SiPython
     : Cpu;
-  return <Icon className={className} aria-hidden="true" />;
+  const brandColor = BRAND_COLORS.get(Icon);
+  return (
+    <span
+      aria-hidden="true"
+      className="architecture-node-icon"
+      data-brand={Boolean(brandColor)}
+      style={{ "--icon-color": brandColor || node.color || "var(--accent)" } as CSSProperties}
+    >
+      <Icon />
+    </span>
+  );
 }
 
 type ClayData = { node: ArchNode; vertical: boolean; dimmed: boolean; focused: boolean; onInspect?: (id: string) => void };
 type ClayNode = Node<ClayData, "clay">;
-const NODE_WIDTH = 264;
-const NODE_HEIGHT = 264;
+const NODE_WIDTH = 208;
+const NODE_HEIGHT = 196;
 
 function ClayArchitectureNode({ data }: NodeProps<ClayNode>) {
-  return <div role="button" tabIndex={0} aria-label={`Inspect ${data.node.label}`} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); data.onInspect?.(data.node.id); } }} className="architecture-clay-node" data-dimmed={data.dimmed} data-focused={data.focused} style={{ "--node-tone": data.node.color || "#F25C2A" } as CSSProperties}>
+  return <div role="button" tabIndex={0} aria-label={`Inspect ${data.node.label}`} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); event.stopPropagation(); data.onInspect?.(data.node.id); } }} className="architecture-clay-node" data-vertical={data.vertical} data-dimmed={data.dimmed} data-focused={data.focused} style={{ width: NODE_WIDTH, height: NODE_HEIGHT, "--node-tone": data.node.color || "#F25C2A" } as CSSProperties}>
     <Handle id="flow-in" type="target" position={data.vertical ? Position.Top : Position.Left} isConnectable={false} />
     <Handle id="return-in" type="target" position={data.vertical ? Position.Right : Position.Bottom} isConnectable={false} className="architecture-return-handle" />
     <Handle id="return-out" type="source" position={data.vertical ? Position.Right : Position.Bottom} isConnectable={false} className="architecture-return-handle" />
-    <div className="architecture-node-top"><span className="architecture-clay-icon"><TechIcon node={data.node} /></span><span className="architecture-node-category">{data.node.category || "Component"}</span></div>
-    <div className="architecture-node-label" title={data.node.tech}>{data.node.tech}</div>
-    <p className="architecture-node-role">{data.node.label}</p>
+    <TechIcon node={data.node} />
+    <span className="architecture-node-category">{data.node.category || "Component"}</span>
+    <div className="architecture-node-label" title={data.node.label}>{data.node.label}</div>
+    <p className="architecture-node-tech" title={data.node.tech}>{data.node.tech}</p>
     <Handle id="flow-out" type="source" position={data.vertical ? Position.Bottom : Position.Right} isConnectable={false} />
   </div>;
 }
@@ -144,7 +178,7 @@ export default function InteractiveArchitecture({ nodes, edges, embedded = false
     if (vertical && layout[0]) {
       const first = layout.find((node) => node.id === activeIdRef.current) || layout[0];
       const width = containerRef.current?.clientWidth || 320;
-      const zoom = Math.min(0.55, (width - 32) / NODE_WIDTH);
+      const zoom = Math.min(0.8, (width - 32) / NODE_WIDTH);
       void instance.setViewport({ x: width / 2 - (first.position.x + NODE_WIDTH / 2) * zoom, y: 35 - first.position.y * zoom, zoom }, { duration: reducedMotion ? 0 : duration });
     } else void instance.fitView({ padding: 0.15, duration: reducedMotion ? 0 : duration, maxZoom: 1 });
   }, [instance, vertical, layout, reducedMotion]);
@@ -189,7 +223,7 @@ export default function InteractiveArchitecture({ nodes, edges, embedded = false
   function inspect(id: string) {
     setActiveId(id);
     const node = flowNodes.find((item) => item.id === id);
-    if (vertical && node) void instance?.setCenter(node.position.x + NODE_WIDTH / 2, node.position.y + NODE_HEIGHT / 2, { zoom: Math.min(0.55, ((containerRef.current?.clientWidth || 320) - 32) / NODE_WIDTH), duration: reducedMotion ? 0 : 300 });
+    if (vertical && node) void instance?.setCenter(node.position.x + NODE_WIDTH / 2, node.position.y + NODE_HEIGHT / 2, { zoom: Math.min(0.8, ((containerRef.current?.clientWidth || 320) - 32) / NODE_WIDTH), duration: reducedMotion ? 0 : 300 });
   }
 
   function toggleFullscreen() { setFullscreen((value) => !value); }
@@ -220,7 +254,7 @@ export default function InteractiveArchitecture({ nodes, edges, embedded = false
       </div>;
 
   if (!nodes.length) return null;
-  return <section id={sectionId} aria-label="System architecture" className={embedded ? "" : "border-t border-border py-16 sm:py-24"}>
+  return <section id={sectionId} aria-label="System architecture" className={embedded ? "" : "py-16 sm:py-24"}>
     <div className={embedded ? "" : "site-gutter mx-auto w-full"}>
       {!embedded && <header className="mb-7 max-w-2xl"><p className="mb-3 flex items-center gap-2 text-sm font-semibold text-accent"><Workflow className="h-4 w-4" aria-hidden="true" /> System architecture</p><h2 className="text-3xl leading-tight text-text sm:text-4xl">How the pieces connect.</h2><p className="mt-3 text-base leading-relaxed text-text-muted">Select a component to inspect its role, inputs, outputs, and connected services.</p></header>}
       {fullscreen ? createPortal(canvas, document.body) : canvas}

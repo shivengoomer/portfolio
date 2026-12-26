@@ -62,7 +62,7 @@ export default function ProductShowcase({ items }: ProductShowcaseProps) {
   };
 
   return (
-    <section id="product" className="py-16 sm:py-20 border-t border-border">
+    <section id="product" className="py-16 sm:py-20">
       <div className="mx-auto w-full site-gutter">
         {/* Header */}
         <motion.div

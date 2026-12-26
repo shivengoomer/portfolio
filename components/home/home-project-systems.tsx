@@ -24,7 +24,7 @@ export function HomeProjectSystems() {
   const project = rankedProjects.find((item) => item.id === activeId) || rankedProjects[0];
   const architecture = useMemo(() => (getCaseStudyData(project.id) || deriveFallbackCaseStudy(project)).architecture, [project]);
 
-  return <section ref={sectionRef} id="how-projects-work" className="home-project-systems site-gutter border-t border-border py-16 sm:py-24" aria-labelledby="home-systems-heading">
+  return <section ref={sectionRef} id="how-projects-work" className="home-project-systems site-gutter py-16 sm:py-24" aria-labelledby="home-systems-heading">
     <div className="mx-auto max-w-[1400px]">
       <div className="mb-7 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <header className="max-w-2xl"><p className="mb-3 flex items-center gap-2 text-sm font-semibold text-accent"><Workflow className="h-4 w-4" aria-hidden="true" /> Inside the build</p><h2 id="home-systems-heading" className="text-4xl leading-[1.08] text-text sm:text-5xl">How my projects work<span className="text-accent">.</span></h2><p className="mt-4 max-w-xl text-base leading-relaxed text-text-muted">Pick a project. Follow the flow. Tap a technology to see the part it plays.</p></header>

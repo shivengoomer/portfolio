@@ -120,7 +120,7 @@ export function FeaturedWorkShowcase({ projects }: FeaturedWorkShowcaseProps) {
       <div className="mx-auto max-w-[1400px] space-y-7 sm:space-y-12">
         
         {/* ── SECTION HEADER (Clean, Confident, Editorial with Hand-Drawn Swash) ── */}
-        <div className="flex flex-col gap-4 border-b border-border/80 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4 pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-text-muted">
               <Sparkles className="h-3.5 w-3.5 text-accent" />

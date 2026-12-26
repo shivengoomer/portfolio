@@ -11,7 +11,7 @@ export default function OutcomeMetrics({ outcomes }: OutcomeMetricsProps) {
   if (!outcomes || outcomes.length === 0) return null;
 
   return (
-    <section id="outcomes" className="py-16 sm:py-20 border-t border-border">
+    <section id="outcomes" className="py-16 sm:py-20">
       <div className="mx-auto w-full site-gutter">
         {/* Header */}
         <motion.div

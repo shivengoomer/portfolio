@@ -83,7 +83,7 @@ export function GitHubContributionTapestry() {
     if (next) { setFocusDay(next.date); inspect(next); buttons.current.get(next.date)?.focus(); }
   }
 
-  return <section ref={section} id="github-tapestry" className={`site-gutter py-16 sm:py-24 ${styles.section}`} aria-labelledby="github-tapestry-heading">
+  return <section ref={section} id="github-tapestry" className="site-gutter py-16 sm:py-24" aria-labelledby="github-tapestry-heading">
     <motion.div className={`mx-auto max-w-[1400px] ${styles.surface}`} data-motion={running ? "on" : "off"} initial={reduced ? false : { opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}>
       <div className={styles.eyebrow}><span><span className={styles.signal} />The practice / sg.</span><a href={siteConfig.links.github} target="_blank" rel="noopener noreferrer"><Github size={14} /> GitHub <ArrowUpRight size={14} /></a></div>
       <div className={styles.header}>

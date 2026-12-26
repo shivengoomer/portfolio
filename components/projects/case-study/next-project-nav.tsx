@@ -18,7 +18,7 @@ export default function NextProjectNavigation({
   if (!prevProject && !nextProject) return null;
 
   return (
-    <section className="py-16 sm:py-20 border-t border-border">
+    <section className="py-16 sm:py-20">
       <div className="mx-auto w-full site-gutter">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Prev */}
