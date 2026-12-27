@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { ReactFlow, BaseEdge, EdgeLabelRenderer, getBezierPath, getSmoothStepPath, Background, BackgroundVariant, Handle, MarkerType, Position, useNodesState, type Edge, type EdgeProps, type Node, type NodeProps, type ReactFlowInstance } from "@xyflow/react";
 import dagre from "dagre";
 import { useReducedMotion } from "framer-motion";
-import { Cpu, Database, FileSearch, GitBranch, Layers, Maximize2, Minimize2, Pause, Play, RotateCcw, Send, ShieldCheck, Workflow, X, ZoomIn, ZoomOut, CreditCard, Sparkles, Wifi, Globe, Code2, Terminal, BarChart3, ImageIcon, ScanFace, Brain, CircleCheck } from "lucide-react";
+import { Cpu, Database, FileSearch, GitBranch, Layers, Maximize2, Minimize2, Pause, Play, RotateCcw, Send, ShieldCheck, Workflow, X, ZoomIn, ZoomOut, CreditCard, Sparkles, Wifi, Globe, Code2, Terminal, BarChart3, ImageIcon, ScanFace, Brain, CheckCircle2 } from "lucide-react";
 import { SiNextdotjs, SiFastapi, SiRedis, SiMongodb, SiExpress, SiTradingview, SiNumpy, SiPytest, SiClerk, SiWhatsapp, SiStripe, SiSupabase, SiReact, SiNodedotjs, SiPostgresql, SiDocker, SiGoogledrive, SiWebrtc, SiSqlite, SiJavascript, SiYoutube, SiSocketdotio, SiGooglegemini, SiUpstash, SiSharp, SiResend, SiN8N, SiPython, SiTypescript } from "react-icons/si";
 import { type ArchEdge, type ArchNode } from "@/config/case-study-data";
 import "@xyflow/react/dist/style.css";
@@ -66,7 +66,7 @@ function TechIcon({ node }: { node: ArchNode }) {
     : key.includes("file") || key.includes("search") || key.includes("nlp") ? FileSearch
     : key.includes("send") || key.includes("email") || key.includes("resend") ? Send
     : key.includes("brain") ? Brain
-    : key.includes("check") ? CircleCheck
+    : key.includes("check") ? CheckCircle2
     : key.includes("credit") ? CreditCard
     : key.includes("llm") || key.includes("groq") ? Sparkles
     : key.includes("layer") || key.includes("worker") || key.includes("canvas") ? Layers
